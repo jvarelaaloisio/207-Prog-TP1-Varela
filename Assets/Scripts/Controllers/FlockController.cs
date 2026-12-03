@@ -1,4 +1,3 @@
-using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Core.Collections;
@@ -9,11 +8,12 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using VarelaAloisio.Core;
+using VarelaAloisio.Core.Attributes;
 
 namespace Controllers
 {
+    [Service(typeof(IFlockController))]
     public class FlockController : MacacoBehaviour, IFlockController
     {
         //TODO: Remove once we have spawn points
@@ -54,7 +54,9 @@ namespace Controllers
         private NativeList<BoidFlags> _flockFlags;
         private NativeHashMap<float3, NativeList<int>> _boidIndexesPerDestination;
 
-        public float3 Destination { get; private set; } = float3.zero;
+        /// <summary /> Set this to the leader object so the free boids follow it.
+        /// <para>"free" boids are the ones which don't appear in <see cref="_boidIndexesPerDestination"/></para>
+        public float3 LeaderPosition { get; set; } = float3.zero;
 
         public NativeList<Boid> Flock => _flock;
 
@@ -222,15 +224,6 @@ namespace Controllers
             //TODO: Move these indices to other objectives.
             //TODO: Add a max quantity of attackers serialized field
             _boidIndexesPerDestination.Remove(destination);
-        }
-        private void Handle()
-        {
-            for (int i = 0; i < Flock.Count; i++)
-            {
-                Boid boid = Flock[i];
-                boid.Destination = Destination;
-                _flock[i] = boid;
-            }
         }
 
         private void OnDrawGizmos()

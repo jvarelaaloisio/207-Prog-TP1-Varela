@@ -13,7 +13,7 @@ namespace Controllers
         [SerializeField] private InputActionReference clickInput;
         [SerializeField] private Camera camera;
         [SerializeField] private Ref<IHealthComponent> asteroidPrefab;
-        private List<DestroyableObjective> _objectives = new ();
+        private readonly List<DestroyableObjective> _objectives = new ();
         protected override void OnEnable()
         {
             base.OnEnable();
@@ -43,16 +43,17 @@ namespace Controllers
                 component.transform.position = position;
             var objective = new DestroyableObjective(asteroid, position);
             _objectives.Add(objective);
-            asteroid.Health.OnDeath += HandleAsteroidDeath;
+            asteroid.OnDeath += HandleAsteroidDeath;
             if (Service.TryGet(out IObjectivesRepository objectivesRepository))
                 objectivesRepository.Add(objective);
             else
                 LogError($"{nameof(IObjectivesRepository)} not found");
         }
 
-        private void HandleAsteroidDeath()
+        private void HandleAsteroidDeath(IHealthComponent healthComponent)
         {
-            //Remove asteroid
+            DestroyableObjective objective = _objectives.Find(objective => objective.Health == healthComponent);
+            _objectives.Remove(objective);
         }
     }
 }

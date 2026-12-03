@@ -1,9 +1,10 @@
+using System;
 using System.Threading;
 using Core.Game;
-using Core.Services;
+using Core.Steering;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using VarelaAloisio.Core;
+using VarelaAloisio.Core.Attributes;
 using VarelaAloisio.Core.Utils;
 
 namespace Controllers
@@ -17,6 +18,8 @@ namespace Controllers
 
         private CancellationTokenSource _shootSource;
 
+        [AutoMap(How.Service, When.OnEnable, OnError.Ignore)]
+        private IFlockController _flockController;
         protected override void OnEnable()
         {
             base.OnEnable();
@@ -50,6 +53,13 @@ namespace Controllers
                 mouseLookInput.action.performed += HandleLookViaMouse;
                 mouseLookInput.action.canceled += HandleLookViaMouse;
             }
+        }
+
+        private void Update()
+        {
+            if (_flockController is not null
+                && transform.hasChanged)
+                _flockController.LeaderPosition = transform.position;
         }
 
         protected override void OnDisable()
@@ -87,7 +97,6 @@ namespace Controllers
             }
         }
 
-        /// <inheritdoc />
         public override void Inject(IShip ship)
         {
             base.Inject(ship);

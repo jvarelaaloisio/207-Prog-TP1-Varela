@@ -41,7 +41,7 @@ namespace Views
             if (destinationMesh && destinationMaterial)
             {
                 Graphics.RenderMesh(new RenderParams(destinationMaterial), destinationMesh, 0,
-                                    Matrix4x4.Translate(controller.Value.Destination));
+                                    Matrix4x4.Translate(controller.Value.LeaderPosition));
             }
         }
     }
