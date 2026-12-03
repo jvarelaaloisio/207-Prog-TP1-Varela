@@ -85,7 +85,7 @@ ProjectSettings/
 
 ### Unity CLI
 
-`com.unity.pipeline` is present for editor automation; optional for agents with Unity Editor access.
+Unity CLI **1.3.0** is installed, with `com.unity.pipeline` present for editor automation; optional for agents with Unity Editor access.
 
 ### Commit messages
 
