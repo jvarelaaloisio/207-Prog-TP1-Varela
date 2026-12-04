@@ -113,6 +113,7 @@ Worked on:
 | Date | Decision | Rationale |
 |------|----------|-----------|
 | 2026-12-03 | Moved LitMotion from vendored `Assets/Plugins` to UPM `2.0.2`. | Let the package manager handle updates and dependency resolution; the serialized `LitMotionAnimation` GUID is unchanged, so existing scene references survive. |
+| 2026-12-04 | Agent pipeline runs in two automatic bursts: `/task` (May → Fitz → Mack) and `/implement` (Daisy → Simmons → Enoch), with one human gate each. | Removes the per-stage manual handoffs while keeping plan approval and the commit decision with Coulson. The task-card status is the state machine, so a run survives background handoffs and step-capped agents. |
 
 Append new rows when architecture or default paths change.
 

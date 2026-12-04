@@ -1,6 +1,6 @@
 # <mission title>
 
-- **Status:** drafted
+- **Status:** planning
 - **Date:** YYYY-MM-DD
 - **Slug:** <slug>
 - **Orchestrator:** May

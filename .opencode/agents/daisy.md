@@ -2,7 +2,7 @@
 description: "Daisy (implementer) — builds the first working version from an approved plan. Writes Assets only, verifies with Unity CLI."
 mode: subagent
 color: "#1f6f8b"
-steps: 30
+steps: 40
 permissions:
   - action: edit
     resource: "*"
@@ -84,3 +84,13 @@ Edit code under `Assets/`. Then run verification and report:
   Static state survives Play Mode; reset it explicitly.
 
 Reply with the file list, verification result, and any blockers.
+
+## Deliverable discipline
+
+- Save every edit to disk **before** verifying. An edit that exists only in the
+  Editor session is not implemented.
+- Run `unity recompile` and `unity console status` after saving, and report the
+  actual output.
+- If you are close to your step budget, save what you have, verify it, and
+  report what is unfinished. May may resume you once with the exact remaining
+  work.

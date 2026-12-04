@@ -2,7 +2,7 @@
 description: "Enoch (edge-auditor) — observes the final code read-only and reports concrete edge cases with severity and repro. Writes docs/tasks only."
 mode: subagent
 color: "#b08d57"
-steps: 20
+steps: 26
 permissions:
   - action: edit
     resource: "*"
@@ -13,6 +13,24 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "unity command console *"
+    effect: allow
+  - action: shell
+    resource: "unity command scene get_hierarchy *"
+    effect: allow
+  - action: shell
+    resource: "unity command scene list_open *"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
@@ -76,3 +94,12 @@ Write `docs/tasks/<slug>/audit.md` with:
 - Do not repeat the plan or summarize the implementation. Anomalies only.
 
 Reply with the verdict, finding counts by severity, and the audit path.
+
+## Deliverable discipline
+
+- Write `audit.md` before you finish. A verdict in the chat but not on disk is a
+  failed stage.
+- If you are close to your step budget, write the findings you already have and
+  mark the rest "not verified".
+- May may resume you once with "write audit.md now". Do that and stop; do not
+  start new investigation.

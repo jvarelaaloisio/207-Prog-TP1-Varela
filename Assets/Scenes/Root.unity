@@ -151,6 +151,7 @@ Transform:
   - {fileID: 1125715341}
   - {fileID: 188020205}
   - {fileID: 2084200255}
+  - {fileID: 1938715042}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &188020204
@@ -242,10 +243,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc6819e64e4c44beb63ea2ef45e1a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LitMotion.Animation::LitMotion.Animation.LitMotionAnimation
-  playOnAwake: 0
+  autoPlayMode: 0
   animationMode: 0
   components:
   - rid: 6618243166860476698
+  playOnAwake: 0
+  version: 1
   references:
     version: 2
     RefIds:
@@ -773,10 +776,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc6819e64e4c44beb63ea2ef45e1a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LitMotion.Animation::LitMotion.Animation.LitMotionAnimation
-  playOnAwake: 1
+  autoPlayMode: 1
   animationMode: 0
   components:
   - rid: 6618243692539150552
+  playOnAwake: 1
+  version: 1
   references:
     version: 2
     RefIds:
@@ -870,10 +875,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc6819e64e4c44beb63ea2ef45e1a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LitMotion.Animation::LitMotion.Animation.LitMotionAnimation
-  playOnAwake: 1
+  autoPlayMode: 1
   animationMode: 0
   components:
   - rid: 6618243166860476695
+  playOnAwake: 1
+  version: 1
   references:
     version: 2
     RefIds:
@@ -938,6 +945,82 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1565302115}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1938715041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1938715042}
+  - component: {fileID: 1938715043}
+  m_Layer: 0
+  m_Name: Flock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1938715042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938715041}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 21737131}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1938715043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938715041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcda687d390cb2945a7a1d516370e823, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VarelaAloisio.Ships.Controllers.Runtime::Controllers.FlockController
+  logger:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  gizmo:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  logTag: FlockController
+  camera: {fileID: 0}
+  flockCount: 1023
+  separation:
+    <Range>k__BackingField: 1
+    <Weight>k__BackingField: 7
+  separationGizmos: 0
+  alignment:
+    <Range>k__BackingField: 1
+    <Weight>k__BackingField: 0.5
+  alignmentGizmos: 0
+  cohesion:
+    <Range>k__BackingField: 0.5
+    <Weight>k__BackingField: 1
+  cohesionGizmos: 0
+  doDrawNeighboursGizmo: 0
+  doDrawGridGizmo: 1
+  destinationWeight: 5
+  steeringSpeed: 2
+  speed: 3
+  expectedUniqueDestinationQuantity: 20
+  maxAmountOfBoidsPerObjective: 25
+  doSpawnPerFrame: 0
+  spawnsBatchSize: 30
+  spawnPeriod: 0.048
+  cellSize: 1.5
+  gridMin: -40
+  gridMax: 40
 --- !u!1 &2084200254
 GameObject:
   m_ObjectHideFlags: 0

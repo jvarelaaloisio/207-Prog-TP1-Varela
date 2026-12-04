@@ -2,7 +2,7 @@
 description: "Simmons (style-fixer) — applies project C# conventions without changing behavior. Writes Assets/Scripts only."
 mode: subagent
 color: "#7a4fa3"
-steps: 20
+steps: 24
 permissions:
   - action: edit
     resource: "*"
@@ -21,6 +21,9 @@ permissions:
     effect: allow
   - action: shell
     resource: "unity console *"
+    effect: allow
+  - action: shell
+    resource: "unity command console *"
     effect: allow
   - action: shell
     resource: "git diff *"
@@ -85,3 +88,11 @@ Report:
 - Do not commit.
 
 Reply with the file list, deferred findings count, and compile status.
+
+## Deliverable discipline
+
+- If the task changed no script, say so and change nothing. That is a valid
+  result, not a failure.
+- Compile after any edit and report the actual output.
+- If you are close to your step budget, stop editing and report. May may resume
+  you once with the remaining work.
