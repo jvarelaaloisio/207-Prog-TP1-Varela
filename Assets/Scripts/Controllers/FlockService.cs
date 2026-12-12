@@ -1,9 +1,11 @@
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Core.Collections;
 using Core.Game;
 using Core.Services;
 using Core.Steering;
+using Core.Utils;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
@@ -14,11 +16,8 @@ using VarelaAloisio.Core.Attributes;
 namespace Controllers
 {
     [Service(typeof(IFlockController))]
-    public class FlockController : MacacoBehaviour, IFlockController
+    public class FlockService : MacacoBehaviour, IFlockController
     {
-        //TODO: Remove once we have spawn points
-        [SerializeField] private Camera camera;
-
         [SerializeField] private int flockCount = 100;
         [SerializeField] private Flocking.DataBlock separation;
         [SerializeField] private bool separationGizmos;
@@ -83,7 +82,6 @@ namespace Controllers
             if (_boidIndexesPerDestination.IsCreated)
                 _boidIndexesPerDestination.Dispose();
             _boidIndexesPerDestination = new NativeHashMap<float3, NativeList<int>>(expectedUniqueDestinationQuantity, Allocator.Persistent);
-            _ = SpawnFlock(DisableCancellationToken);
 
             IObjectivesRepository objectivesRepository;
             while (!Service.TryGet(out objectivesRepository))
@@ -119,18 +117,19 @@ namespace Controllers
                 _boidIndexesPerDestination.Dispose();
         }
 
-        private async Task SpawnFlock(CancellationToken token)
+        public async Task SpawnFlock<T>(T position, CancellationToken token, float spawnPeriod = float.NaN)
+            where T : IProvide<Vector3>
         {
-            Vector3 position = camera.ViewportToWorldPoint(new Vector3(.05f, .5f));
-            position.z = 0;
             for (int i = 0; i < flockCount; i++)
             {
                 if (token.IsCancellationRequested)
                     return;
                 for (int j = 0, direction = 1; j < spawnsBatchSize && i + j < flockCount; j++, direction *= -1)
-                    Spawn(i, position + Vector3.up * j * direction);
+                    //TODO: Fix the positioning, this should be handled by the provider
+                    Spawn(i, position.Get() + Vector3.up * j * direction);
                 i += math.max(0, math.min(flockCount - i, spawnsBatchSize) - 1);
-                if (doSpawnPerFrame)
+
+                if (float.IsNaN(spawnPeriod))
                     await Awaitable.NextFrameAsync();
                 else
                     await Awaitable.WaitForSecondsAsync(spawnPeriod);

@@ -956,7 +956,7 @@ GameObject:
   - component: {fileID: 1938715042}
   - component: {fileID: 1938715043}
   m_Layer: 0
-  m_Name: Flock
+  m_Name: Flock Service
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
