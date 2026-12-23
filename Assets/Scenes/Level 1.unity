@@ -299,10 +299,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc6819e64e4c44beb63ea2ef45e1a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LitMotion.Animation::LitMotion.Animation.LitMotionAnimation
-  playOnAwake: 1
+  autoPlayMode: 1
   animationMode: 0
   components:
   - rid: 6618243700820279374
+  playOnAwake: 1
+  version: 1
   references:
     version: 2
     RefIds:
@@ -397,20 +399,6 @@ MonoBehaviour:
     <Quantity>k__BackingField: 1
     <PrimaryFireType>k__BackingField: 0
     <SecondaryFireType>k__BackingField: 1
-  - editorName: Enemy (PathAIController) (~3)
-    <Type>k__BackingField: 1
-    <Pose>k__BackingField:
-      position: {x: -6, y: 16, z: 0}
-      rotation: {x: 0, y: 0, z: 0, w: 0}
-    <Controller>k__BackingField: {fileID: 7868370144565245329, guid: f097bc4d4e95ed348bf8e414b831089d, type: 3}
-    <Health>k__BackingField: 3
-    <Team>k__BackingField: 1
-    <Delay>k__BackingField: 5
-    <IsPeriodic>k__BackingField: 1
-    <Period>k__BackingField: 3
-    <Quantity>k__BackingField: 6
-    <PrimaryFireType>k__BackingField: 0
-    <SecondaryFireType>k__BackingField: 0
 --- !u!4 &699923783
 Transform:
   m_ObjectHideFlags: 0
@@ -423,9 +411,69 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1052251757}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1052251756
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1052251757}
+  - component: {fileID: 1052251758}
+  m_Layer: 0
+  m_Name: Flock Controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1052251757
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052251756}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1762136285}
+  m_Father: {fileID: 699923783}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1052251758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052251756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d85323035794d48038a3c38383dfd314, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VarelaAloisio.Ships.Controllers.Runtime::Controllers.FlockController
+  logger:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  gizmo:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  logTag: FlockController
+  positions:
+  - {x: 12, y: 0, z: 0}
+  - {x: 8, y: 8, z: 0}
+  - {x: 0, y: -12, z: 0}
+  - {x: 8, y: -8, z: 0}
+  - {x: -12, y: 0, z: 0}
+  - {x: -8, y: -8, z: 0}
+  - {x: 0, y: 12, z: 0}
+  - {x: -8, y: 8, z: 0}
 --- !u!1 &1373116741
 GameObject:
   m_ObjectHideFlags: 0
@@ -455,11 +503,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc6819e64e4c44beb63ea2ef45e1a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LitMotion.Animation::LitMotion.Animation.LitMotionAnimation
-  playOnAwake: 1
+  autoPlayMode: 1
   animationMode: 1
   components:
   - rid: 6618243700820279373
   - rid: 6618243700820279372
+  playOnAwake: 1
+  version: 1
   references:
     version: 2
     RefIds:
@@ -546,6 +596,60 @@ Transform:
   m_Children: []
   m_Father: {fileID: 108037313}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1762136284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1762136285}
+  - component: {fileID: 1762136286}
+  m_Layer: 0
+  m_Name: Flock View
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1762136285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762136284}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1052251757}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1762136286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762136284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e599475345e8a1148a3cd064af2e8812, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VarelaAloisio.Ships.Views.Runtime::Views.FlockView
+  logger:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  gizmo:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  logTag: FlockView
+  mesh: {fileID: 1269116562925425082, guid: f075e254465ab4f4ca310cbec3ed905b, type: 3}
+  destinationMesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  material: {fileID: 2100000, guid: 8f9ee6e42e2005942a5b092cb9f2087c, type: 2}
+  destinationMaterial: {fileID: 2100000, guid: 12046c518344e6948b805123b9163c86, type: 2}
+  unitSize: 0.04
 --- !u!1 &1821406659
 GameObject:
   m_ObjectHideFlags: 0

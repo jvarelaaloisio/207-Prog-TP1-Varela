@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using Controllers;
 using Core;
 using Core.Game;
 using Core.Game.Enums;
@@ -60,6 +61,7 @@ namespace Management
         [field: SerializeField] public int Level { get; private set; }
         [SerializeField] private SpawnConfiguration[] spawns = Array.Empty<SpawnConfiguration>();
         private readonly Dictionary<Team, int> _deathsPerTeam = new ();
+        private readonly List<IManageable> _manageables = new List<IManageable>();
 
         /// <inheritdoc />
         public event Action<Team> OnTeamDefeated;
@@ -79,13 +81,17 @@ namespace Management
                 return;
             }
             foreach (SpawnConfiguration configuration in configurations)
-            {
                 Spawn(unitsRepository, configuration);
-            }
         }
 
         private void Start()
         {
+            foreach (Transform child in transform)
+                if (child.TryGetComponent(out IManageable manageable))
+                    _manageables.Add(manageable);
+            foreach (IManageable manageable in _manageables)
+                manageable.Setup();
+
             if (!Service.TryGet(out IUnitsRepository unitsRepository))
             {
                 Debug.LogError($"{name} <color=grey>({nameof(LevelManager)})</color>: {nameof(IUnitsRepository)} not found.", this);
@@ -95,6 +101,9 @@ namespace Management
             unitsRepository.OnShipDestroyed += HandleShipDestroyed;
             foreach (SpawnConfiguration configuration in spawns)
                 Spawn(unitsRepository, configuration);
+
+            foreach (IManageable manageable in _manageables)
+                manageable.Execute();
         }
 
         private void OnDestroy()

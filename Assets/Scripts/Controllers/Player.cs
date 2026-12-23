@@ -19,7 +19,7 @@ namespace Controllers
         private CancellationTokenSource _shootSource;
 
         [AutoMap(How.Service, When.OnEnable, OnError.Ignore)]
-        private IFlockController _flockController;
+        private IFlockService _flockService;
         protected override void OnEnable()
         {
             base.OnEnable();
@@ -57,9 +57,10 @@ namespace Controllers
 
         private void Update()
         {
-            if (_flockController is not null
-                && transform.hasChanged)
-                _flockController.LeaderPosition = transform.position;
+            if (_flockService is not null
+                && Ship is not null
+                && Ship.transform.hasChanged)
+                _flockService.LeaderPosition = Ship.transform.position;
         }
 
         protected override void OnDisable()

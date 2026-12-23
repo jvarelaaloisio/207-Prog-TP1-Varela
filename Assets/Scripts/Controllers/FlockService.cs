@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Core.Collections;
@@ -15,8 +16,8 @@ using VarelaAloisio.Core.Attributes;
 
 namespace Controllers
 {
-    [Service(typeof(IFlockController))]
-    public class FlockService : MacacoBehaviour, IFlockController
+    [Service(typeof(IFlockService))]
+    public class FlockService : MacacoBehaviour, IFlockService
     {
         [SerializeField] private int flockCount = 100;
         [SerializeField] private Flocking.DataBlock separation;
@@ -117,16 +118,15 @@ namespace Controllers
                 _boidIndexesPerDestination.Dispose();
         }
 
-        public async Task SpawnFlock<T>(T position, CancellationToken token, float spawnPeriod = float.NaN)
+        public async Task Spawn<T>(T position, CancellationToken token, float spawnPeriod = float.NaN)
             where T : IProvide<Vector3>
         {
             for (int i = 0; i < flockCount; i++)
             {
                 if (token.IsCancellationRequested)
                     return;
-                for (int j = 0, direction = 1; j < spawnsBatchSize && i + j < flockCount; j++, direction *= -1)
-                    //TODO: Fix the positioning, this should be handled by the provider
-                    Spawn(i, position.Get() + Vector3.up * j * direction);
+                for (int j = 0; j < spawnsBatchSize && i + j < flockCount; j++)
+                    Place(i, position.Get());
                 i += math.max(0, math.min(flockCount - i, spawnsBatchSize) - 1);
 
                 if (float.IsNaN(spawnPeriod))
@@ -135,7 +135,9 @@ namespace Controllers
                     await Awaitable.WaitForSecondsAsync(spawnPeriod);
             }
 
-            void Spawn(int i, Vector3 position)
+            return;
+
+            void Place(int i, Vector3 position)
             {
                 Flock.Add(new Boid {
                                        Position = position,
@@ -150,9 +152,15 @@ namespace Controllers
         {
             _flockGrid.Clear();
             var spatialHashJob = _flockGrid.GetCompute(Flock.AsArray());
-            JobHandle computeSpatialHash = spatialHashJob.ScheduleByRef(Flock.Length, 64);
+            int flockLength = Flock.Length;
+            JobHandle computeSpatialHash = spatialHashJob.ScheduleByRef(flockLength, 64);
 
-            var steeringJob = Flocking.GetJob(Flock.AsArray(),
+            var leaderPositionJob = Flocking.GetUpdateLeaderPositionJob(Flock.AsArray(),
+                                                                        _flockFlags.AsArray(),
+                                                                        LeaderPosition);
+            JobHandle updateLeaderPosition = leaderPositionJob.ScheduleByRef(flockLength, 64, computeSpatialHash);
+
+            var steeringJob = Flocking.GetSteeringJob(Flock.AsArray(),
                                               _flockGrid,
                                               separation,
                                               alignment,
@@ -161,7 +169,7 @@ namespace Controllers
                                               speed,
                                               steeringSpeed,
                                               Time.deltaTime);
-            steeringJob.ScheduleByRef(Flock.Length, 64, computeSpatialHash).Complete();
+            steeringJob.ScheduleByRef(flockLength, 64, updateLeaderPosition).Complete();
 
             if (doDrawNeighboursGizmo)
             {

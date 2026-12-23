@@ -994,7 +994,6 @@ MonoBehaviour:
   gizmo:
     reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
   logTag: FlockController
-  camera: {fileID: 0}
   flockCount: 1023
   separation:
     <Range>k__BackingField: 1

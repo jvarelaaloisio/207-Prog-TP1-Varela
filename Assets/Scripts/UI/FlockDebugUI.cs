@@ -8,7 +8,7 @@ namespace UI
 {
     public class FlockDebugUI : MacacoBehaviour
     {
-        [SerializeField] private Ref<IFlockController> controller;
+        [SerializeField] private Ref<IFlockService> controller;
         [SerializeField] private TMP_Text count;
 
         private void LateUpdate()

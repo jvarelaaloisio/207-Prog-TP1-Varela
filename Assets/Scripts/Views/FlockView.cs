@@ -3,22 +3,23 @@ using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using VarelaAloisio.Core;
+using VarelaAloisio.Core.Attributes;
 
 namespace Views
 {
     public class FlockView : MacacoBehaviour
     {
-        [SerializeField] private Ref<IFlockController> controller;
         [SerializeField] private Mesh mesh;
-        [SerializeField] private Mesh destinationMesh;
         [SerializeField] private Material material;
-        [SerializeField] private Material destinationMaterial;
         [SerializeField] private float unitSize = 0.05f;
+
+        [AutoMap(How.Service, When.Start)]
+        private IFlockService _service;
 
         private void LateUpdate()
         {
-            if (controller.HasValue)
-                DrawFlock(controller.Value.Flock);
+            if (_service is not null)
+                DrawFlock(_service.Flock);
         }
 
         private void DrawFlock(NativeList<Boid> flock)
@@ -37,11 +38,6 @@ namespace Views
 
                 Graphics.RenderMeshInstanced(new RenderParams(material), mesh, 0,
                                              matrices);
-            }
-            if (destinationMesh && destinationMaterial)
-            {
-                Graphics.RenderMesh(new RenderParams(destinationMaterial), destinationMesh, 0,
-                                    Matrix4x4.Translate(controller.Value.LeaderPosition));
             }
         }
     }

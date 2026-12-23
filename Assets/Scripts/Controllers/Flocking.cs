@@ -123,7 +123,7 @@ namespace Controllers
         /// <param name="steeringSpeed"></param>
         /// <param name="deltaTime"></param>
         /// <returns>A Steering Job to be scheduled</returns>
-        public static Steer GetJob(NativeArray<Boid> flock,
+        public static Steer GetSteeringJob(NativeArray<Boid> flock,
                                    NativeSpatialHash<Boid> grid,
                                    DataBlock separation,
                                    DataBlock alignment,
@@ -202,6 +202,33 @@ namespace Controllers
                 else
                     axis = math.normalize(axis);
                 return math.mul(quaternion.AxisAngle(axis, maxRadiansDelta), currentDirection);
+            }
+        }
+
+        public static UpdateLeaderPosition GetUpdateLeaderPositionJob(NativeArray<Boid> flock,
+                                                       NativeArray<BoidFlags> flags,
+                                                       float3 leaderPosition)
+            => new() {
+                         Flock = flock,
+                         Flags = flags,
+                         LeaderPosition = leaderPosition,
+                     };
+
+        [BurstCompile]
+        public struct UpdateLeaderPosition : IJobParallelFor
+        {
+            public NativeArray<Boid> Flock;
+            [ReadOnly] public NativeArray<BoidFlags> Flags;
+            public float3 LeaderPosition;
+
+            /// <inheritdoc />
+            public void Execute(int index)
+            {
+                if ((Flags[index] & BoidFlags.IsFollowingPlayer) == 0)
+                    return;
+                Boid subject = Flock[index];
+                subject.Destination = LeaderPosition;
+                Flock[index] = subject;
             }
         }
     }

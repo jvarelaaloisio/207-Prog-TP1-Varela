@@ -1,5 +1,4 @@
 using System;
-using Core;
 using Core.Game;
 using Core.Game.Enums;
 using Core.Services;
@@ -62,16 +61,44 @@ namespace Management
 
         private async void EnterLevel(string sceneName)
         {
-            await SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-            Scene scene = SceneManager.GetSceneByName(sceneName);
-            var rootGameObjects = scene.GetRootGameObjects();
+            #region Load and capture scene
+
+            Scene loadedScene = default;
+            UnityAction<Scene, LoadSceneMode> onSceneLoaded = (scene, mode) =>
+            {
+                if (mode == LoadSceneMode.Additive && scene.name == sceneName && scene.isLoaded)
+                    loadedScene = scene;
+            };
+            SceneManager.sceneLoaded += onSceneLoaded;
+            try
+            {
+                await SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+            }
+            catch (Exception e)
+            {
+                LogException(e);
+            }
+            finally
+            {
+                SceneManager.sceneLoaded -= onSceneLoaded;
+            }
+
+            if (!loadedScene.IsValid() || !loadedScene.isLoaded)
+            {
+                LogError($"Level manager not found in scene {sceneName}");
+                return;
+            }
+
+            #endregion
+
+            var rootGameObjects = loadedScene.GetRootGameObjects();
             foreach (GameObject go in rootGameObjects)
                 if (go.TryGetComponent(out _currentLevel))
                     break;
 
             if (_currentLevel is null)
             {
-                Debug.LogError($"{name} <color=grey>({nameof(GameManager)})</color>: Level manager not found in scene {scene.name}");
+                LogError($"Level manager not found in scene {loadedScene.name}");
                 return;
             }
 
@@ -87,10 +114,10 @@ namespace Management
                 if (--LivesLeft <= 0)
                 {
                     OnPlayerLost?.Invoke(_currentLevel);
-                    if (SceneManager.GetSceneByName(level1Name).isLoaded)
-                        await SceneManager.UnloadSceneAsync(level1Name);
-                    if (SceneManager.GetSceneByName(level2Name).isLoaded)
-                        await SceneManager.UnloadSceneAsync(level2Name);
+                    if (TryGetLoadedScene(level1Name, out Scene level1Scene))
+                        await SceneManager.UnloadSceneAsync(level1Scene);
+                    if (TryGetLoadedScene(level2Name, out Scene level2Scene))
+                        await SceneManager.UnloadSceneAsync(level2Scene);
                     await Awaitable.WaitForSecondsAsync(delayBeforeEndingGame);
                     if (DisableCancellationToken.IsCancellationRequested)
                         return;
@@ -108,17 +135,33 @@ namespace Management
                 foreach (IShip ship in ships)
                     ship.Kill();
             if (_currentLevel.Level == 1
-                && SceneManager.GetSceneByName(level1Name).isLoaded)
-                await SceneManager.UnloadSceneAsync(level1Name);
+                && TryGetLoadedScene(level1Name, out Scene currentLevelScene))
+                await SceneManager.UnloadSceneAsync(currentLevelScene);
             if (_currentLevel.Level == 2)
             {
-                if (SceneManager.GetSceneByName(level2Name).isLoaded)
-                    await SceneManager.UnloadSceneAsync(level2Name);
+                if (TryGetLoadedScene(level2Name, out Scene level2Scene))
+                    await SceneManager.UnloadSceneAsync(level2Scene);
                 await Awaitable.WaitForSecondsAsync(delayBeforeEndingGame);
                 OnGameEnded?.Invoke();
             }
             else
                 EnterLevel(level2Name);
+        }
+
+        //TODO: This is a travesty. We need to change this for a proper SceneService, which subscribes to the onLoad events and offers async tasks to await. 
+        private static bool TryGetLoadedScene(string sceneName, out Scene scene)
+        {
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                Scene candidate = SceneManager.GetSceneAt(i);
+                if (candidate.isLoaded && candidate.name == sceneName)
+                {
+                    scene = candidate;
+                    return true;
+                }
+            }
+            scene = default;
+            return false;
         }
     }
 }

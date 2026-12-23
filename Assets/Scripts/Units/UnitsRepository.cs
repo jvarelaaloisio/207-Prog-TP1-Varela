@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using Core.Game;
 using Core.Game.Enums;
@@ -17,6 +16,7 @@ namespace Units
     /// Author: Juan Pablo Varela Aloisio
     /// email: juampyvarela@gmail.com
     /// </summary>
+    //TODO: Refactor into MacacoBehaviour
     public class UnitsRepository : MonoBehaviour, IUnitsRepository
     {
         [SerializeField] private Ship shipPrefab;
