@@ -17,6 +17,7 @@ namespace Units
     /// email: juampyvarela@gmail.com
     /// </summary>
     //TODO: Refactor into MacacoBehaviour
+    [Obsolete]
     public class UnitsRepository : MonoBehaviour, IUnitsRepository
     {
         [SerializeField] private Ship shipPrefab;

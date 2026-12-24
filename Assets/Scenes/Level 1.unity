@@ -413,6 +413,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1052251757}
+  - {fileID: 2125569818}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1052251756
@@ -646,9 +647,7 @@ MonoBehaviour:
     reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
   logTag: FlockView
   mesh: {fileID: 1269116562925425082, guid: f075e254465ab4f4ca310cbec3ed905b, type: 3}
-  destinationMesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
   material: {fileID: 2100000, guid: 8f9ee6e42e2005942a5b092cb9f2087c, type: 2}
-  destinationMaterial: {fileID: 2100000, guid: 12046c518344e6948b805123b9163c86, type: 2}
   unitSize: 0.04
 --- !u!1 &1821406659
 GameObject:
@@ -787,6 +786,65 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1821406659}
   m_CullTransparentMesh: 1
+--- !u!1 &2125569817
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2125569818}
+  - component: {fileID: 2125569819}
+  m_Layer: 0
+  m_Name: AsteroidsController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2125569818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125569817}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 699923783}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2125569819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125569817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3f7534211ece6afa821846b1861996, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VarelaAloisio.Ships.Controllers.Runtime::Controllers.AsteroidsController
+  logger:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  gizmo:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  logTag: AsteroidsController
+  clickInput: {fileID: 6500632813080886208, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  safeZone:
+    Min:
+      x: -15
+      y: 15
+      z: 0
+    Max:
+      x: 15
+      y: -15
+      z: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

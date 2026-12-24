@@ -1,19 +1,23 @@
+using System;
 using System.Collections.Generic;
 using Core.Game;
 using Core.Services;
 using HealthSystem.Runtime;
+using Unity.Mathematics.Geometry;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using VarelaAloisio.Core;
+using Random = UnityEngine.Random;
 
 namespace Controllers
 {
     public class AsteroidsController : MacacoBehaviour
     {
         [SerializeField] private InputActionReference clickInput;
-        [SerializeField] private Camera camera;
-        [SerializeField] private Ref<IHealthComponent> asteroidPrefab;
+        [SerializeField] private MinMaxAABB safeZone;
         private readonly List<DestroyableObjective> _objectives = new ();
+        private IFactory<DestroyableObjective> _objectivesFactory;
+
         protected override void OnEnable()
         {
             base.OnEnable();
@@ -22,6 +26,11 @@ namespace Controllers
                 clickInput.action.Enable();
                 clickInput.action.performed += HandleClick;
             }
+
+            if (!Service.TryGet(out IFactoriesRepository factoriesRepository)
+                || !factoriesRepository.TryGet(out _objectivesFactory))
+                Debug.LogError($"{nameof(IFactoriesRepository)} not found" +
+                               $" or factory for {nameof(DestroyableObjective)} non existent");
         }
 
         protected override void OnDisable()
@@ -36,14 +45,14 @@ namespace Controllers
 
         private void HandleClick(InputAction.CallbackContext _)
         {
-            Vector3 position = camera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            position.z = 0;
-            IHealthComponent asteroid = asteroidPrefab.Instantiate(transform);
-            if (asteroid is Component component)
-                component.transform.position = position;
-            var objective = new DestroyableObjective(asteroid, position);
+            var position = new Vector3 {
+                                           x = Random.Range(safeZone.Min.x, safeZone.Max.x),
+                                           y = Random.Range(safeZone.Min.y, safeZone.Max.y),
+                                           z = Random.Range(safeZone.Min.z, safeZone.Max.z),
+                                       };
+            DestroyableObjective objective = _objectivesFactory.Create(transform, position);
             _objectives.Add(objective);
-            asteroid.OnDeath += HandleAsteroidDeath;
+            objective.Health.OnDeath += HandleAsteroidDeath;
             if (Service.TryGet(out IObjectivesRepository objectivesRepository))
                 objectivesRepository.Add(objective);
             else
@@ -54,6 +63,12 @@ namespace Controllers
         {
             DestroyableObjective objective = _objectives.Find(objective => objective.Health == healthComponent);
             _objectives.Remove(objective);
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireCube(safeZone.Center, safeZone.Extents);
         }
     }
 }

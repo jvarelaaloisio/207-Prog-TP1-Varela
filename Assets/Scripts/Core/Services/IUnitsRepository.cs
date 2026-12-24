@@ -5,6 +5,7 @@ using Core.Utils;
 
 namespace Core.Services
 {
+    [Obsolete]
     public interface IUnitsRepository
     {
         /// <summary /> Event triggered every time a ship is spawned
