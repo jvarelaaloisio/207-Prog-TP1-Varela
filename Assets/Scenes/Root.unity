@@ -689,7 +689,7 @@ GameObject:
   - component: {fileID: 1276935195}
   - component: {fileID: 1276935196}
   m_Layer: 0
-  m_Name: Asteroids installer
+  m_Name: Asteroids Factory installer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1096,7 +1096,7 @@ MonoBehaviour:
   gizmo:
     reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
   logTag: FlockController
-  flockCount: 1023
+  flockCount: 8184
   separation:
     <Range>k__BackingField: 1
     <Weight>k__BackingField: 7
@@ -1112,8 +1112,8 @@ MonoBehaviour:
   doDrawNeighboursGizmo: 0
   doDrawGridGizmo: 1
   destinationWeight: 5
-  steeringSpeed: 2
-  speed: 3
+  steeringSpeed: 3
+  speed: 5
   expectedUniqueDestinationQuantity: 20
   maxAmountOfBoidsPerObjective: 25
   doSpawnPerFrame: 0

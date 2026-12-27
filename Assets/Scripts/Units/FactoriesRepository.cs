@@ -30,7 +30,8 @@ namespace Units
 
         public bool TryGet<T>(out IFactory<T> result)
         {
-            if (_factoriesPerType.TryGetValue(typeof(T), out IFactory factory)
+            if (_factoriesPerType is not null
+                && _factoriesPerType.TryGetValue(typeof(T), out IFactory factory)
                 && factory is IFactory<T> genericFactory)
             {
                 result = genericFactory;

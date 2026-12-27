@@ -202,6 +202,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cf57cb10fd6411e86f0e6fe25113cda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VarelaAloisio.Ships.Characters.Runtime::Characters.Bullet
+  logger:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  gizmo:
+    reference: {fileID: 11400000, guid: e82d9bccf4547774dbc9fdafba6573a5, type: 2}
+  logTag: Missile
   configurations:
   - <Team>k__BackingField: 0
     <Layer>k__BackingField: Player Bullets

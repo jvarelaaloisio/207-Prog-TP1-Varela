@@ -13,6 +13,7 @@ namespace Controllers
 {
     public class AsteroidsController : MacacoBehaviour
     {
+        [Obsolete]
         [SerializeField] private InputActionReference clickInput;
         [SerializeField] private MinMaxAABB safeZone;
         private readonly List<DestroyableObjective> _objectives = new ();
@@ -21,16 +22,19 @@ namespace Controllers
         protected override void OnEnable()
         {
             base.OnEnable();
+
+            if (!Service.TryGet(out IFactoriesRepository factoriesRepository)
+                || !factoriesRepository.TryGet(out _objectivesFactory))
+            {
+                Debug.LogError($"{nameof(IFactoriesRepository)} not found" +
+                               $" or factory for {nameof(DestroyableObjective)} non existent");
+                return;
+            }
             if (clickInput)
             {
                 clickInput.action.Enable();
                 clickInput.action.performed += HandleClick;
             }
-
-            if (!Service.TryGet(out IFactoriesRepository factoriesRepository)
-                || !factoriesRepository.TryGet(out _objectivesFactory))
-                Debug.LogError($"{nameof(IFactoriesRepository)} not found" +
-                               $" or factory for {nameof(DestroyableObjective)} non existent");
         }
 
         protected override void OnDisable()
@@ -43,6 +47,7 @@ namespace Controllers
             }
         }
 
+        [Obsolete]
         private void HandleClick(InputAction.CallbackContext _)
         {
             var position = new Vector3 {
@@ -63,6 +68,11 @@ namespace Controllers
         {
             DestroyableObjective objective = _objectives.Find(objective => objective.Health == healthComponent);
             _objectives.Remove(objective);
+            if (Service.TryGet(out IObjectivesRepository objectivesRepository))
+                objectivesRepository.Remove(objective);
+            else
+                LogError($"{nameof(IObjectivesRepository)} not found");
+            Destroy(healthComponent.gameObject);
         }
 
         private void OnDrawGizmosSelected()
